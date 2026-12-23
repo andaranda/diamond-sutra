@@ -67,7 +67,7 @@ function render() {
   if (!any) return;
   for (const v of shown) {
     const doc = docs[v.id];
-    const head = el('h2', {}, el('span', { textContent: v.label }), el('span', { className: 'badge' }));
+    const head = el('h2', {}, grip(v), el('span', { className: 'badge' }));
     const body = el('div', { className: 'text', lang: v.lang, dir: v.dir || 'ltr' });
     if (!doc) body.textContent = 'Not yet added for this section.';
     else doc.segments.forEach((s, i) => {
@@ -224,31 +224,100 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && segOf(e)) { e.preventDefault(); choose(segOf(e)); }
 });
 
-function versionsPanel() {
-  const list = ordered();
-  const move = (i, by) => {
-    const ids = list.map(v => v.id);
-    [ids[i], ids[i + by]] = [ids[i + by], ids[i]];
-    prefs.order = ids; save();
-  };
-  $('versionsPanel').replaceChildren(...list.map((v, i) => {
-    const box = el('input', { type: 'checkbox', checked: !prefs.hidden.includes(v.id), onchange: () => {
-      prefs.hidden = box.checked ? prefs.hidden.filter(x => x !== v.id) : [...prefs.hidden, v.id];
+function versionChips() {
+  $('chips').replaceChildren(...ordered().map(v => {
+    const on = !prefs.hidden.includes(v.id);
+    const chip = el('button', { textContent: v.label, onclick: () => {
+      prefs.hidden = on ? [...prefs.hidden, v.id] : prefs.hidden.filter(x => x !== v.id);
       save();
     } });
-    return el('div', { className: 'vrow' },
-      el('label', {}, box, ' ' + v.label),
-      el('button', { textContent: '↑', ariaLabel: `Move ${v.label} earlier`, disabled: i === 0, onclick: () => move(i, -1) }),
-      el('button', { textContent: '↓', ariaLabel: `Move ${v.label} later`, disabled: i === list.length - 1, onclick: () => move(i, 1) }));
+    chip.setAttribute('aria-pressed', on);
+    return chip;
   }));
 }
-function save() { store.set('prefs', prefs); versionsPanel(); render(); }
+function save() {
+  const x = $('chips').scrollLeft;
+  store.set('prefs', prefs); versionChips(); render();
+  $('chips').scrollLeft = x;
+}
 
-$('versionsBtn').onclick = () => {
-  const p = $('versionsPanel');
-  p.hidden = !p.hidden;
-  $('versionsBtn').setAttribute('aria-expanded', !p.hidden);
-};
+/* ---------- reordering ---------- */
+// Visible cards take the new order; hidden versions keep their places.
+function keepOrder(shownIds) {
+  const next = [...shownIds];
+  prefs.order = ordered().map(v => prefs.hidden.includes(v.id) ? v.id : next.shift());
+  store.set('prefs', prefs); versionChips();
+}
+const cardIds = () => [...$('columns').children].map(a => a.id.slice(2));
+
+function grip(v) {
+  const g = el('button', { className: 'grip', textContent: '⠿ ' + v.label,
+    title: 'Drag to move (or use the arrow keys)' });
+  g.addEventListener('pointerdown', e => startDrag(e, g.closest('article')));
+  g.addEventListener('keydown', e => {
+    const by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    const ids = cardIds(), i = ids.indexOf(v.id), j = i + by;
+    if (j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    keepOrder(ids); render();
+    document.querySelector(`#v-${CSS.escape(v.id)} .grip`).focus();
+  });
+  return g;
+}
+
+function startDrag(e, card) {
+  if (e.button) return;
+  e.preventDefault();
+  const main = $('columns');
+  let x = e.clientX, y = e.clientY, last = null, frame;
+  card.classList.add('dragging');
+  const step = () => {
+    // Scroll when the finger is near an edge, so tall phone cards can travel.
+    if (y > innerHeight - 70) scrollBy(0, 12);
+    else if (y < 150) scrollBy(0, -12);
+    const over = document.elementFromPoint(x, y)?.closest('#columns > article');
+    if (over && over !== card && over !== last) {
+      const cards = [...main.children];
+      const forward = cards.indexOf(over) > cards.indexOf(card);
+      // Move the other cards, never the one held: detaching it would drop the touch.
+      if (forward) {
+        for (const c of cards.slice(cards.indexOf(card) + 1, cards.indexOf(over) + 1)) main.insertBefore(c, card);
+      } else {
+        const after = card.nextSibling;
+        for (const c of cards.slice(cards.indexOf(over), cards.indexOf(card))) main.insertBefore(c, after);
+      }
+    }
+    last = over === card ? null : over;
+    frame = requestAnimationFrame(step);
+  };
+  const move = ev => { x = ev.clientX; y = ev.clientY; };
+  const end = () => {
+    cancelAnimationFrame(frame);
+    removeEventListener('pointermove', move);
+    removeEventListener('pointerup', end);
+    removeEventListener('pointercancel', end);
+    card.classList.remove('dragging');
+    keepOrder(cardIds()); paint();
+  };
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+  frame = requestAnimationFrame(step);
+}
+
+/* ---------- type size ---------- */
+function zoom(by) {
+  prefs.zoom = Math.min(2, Math.max(0.7, Math.round(((prefs.zoom || 1) + by) * 10) / 10));
+  document.documentElement.style.setProperty('--zoom', prefs.zoom);
+  $('smaller').disabled = prefs.zoom <= 0.7;
+  $('larger').disabled = prefs.zoom >= 2;
+  store.set('prefs', prefs);
+}
+$('smaller').onclick = () => zoom(-0.1);
+$('larger').onclick = () => zoom(0.1);
+
 $('colorBtn').onclick = () => { colorAll = !colorAll; $('colorBtn').setAttribute('aria-pressed', colorAll); render(); };
 $('editBtn').onclick = () => {
   editing = !editing; sel = null;
@@ -271,7 +340,8 @@ function fail(e) {
   prefs = store.get('prefs', { order: [], hidden: [] });
   for (let n = 1; n <= manifest.sections; n++)
     $('section').append(el('option', { value: n, textContent: `Section ${n}` }));
-  versionsPanel();
+  versionChips();
+  zoom(0);
   const n = parseInt(location.hash.slice(1), 10);
   await openSection(n >= 1 && n <= manifest.sections ? n : manifest.start || 1);
 })().catch(fail);
