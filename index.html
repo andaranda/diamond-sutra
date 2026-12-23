@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diamond Sutra — Parallel Reader</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>Diamond Sutra <span>parallel reader</span></h1>
+  <nav aria-label="Sections">
+    <button id="prev" aria-label="Previous section">‹</button>
+    <select id="section" aria-label="Section"></select>
+    <button id="next" aria-label="Next section">›</button>
+  </nav>
+  <div class="tools">
+    <button id="versionsBtn" aria-expanded="false">Versions</button>
+    <button id="colorBtn" aria-pressed="false">Color all</button>
+    <button id="editBtn" aria-pressed="false">Edit links</button>
+  </div>
+</header>
+<div id="versionsPanel" hidden></div>
+<p id="notice" hidden></p>
+<main id="columns"></main>
+<aside id="pinned" hidden></aside>
+<aside id="editor" hidden></aside>
+<footer id="sources"></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

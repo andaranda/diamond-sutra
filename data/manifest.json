@@ -1,0 +1,45 @@
+{
+  "sections": 32,
+  "versions": [
+    {
+      "id": "sanskrit",
+      "label": "Sanskrit",
+      "lang": "sa",
+      "translator": "",
+      "date": "",
+      "source": "",
+      "url": "",
+      "terms": ""
+    },
+    {
+      "id": "kumarajiva",
+      "label": "Kumārajīva (Chinese)",
+      "lang": "zh-Hant",
+      "translator": "",
+      "date": "",
+      "source": "",
+      "url": "",
+      "terms": ""
+    },
+    {
+      "id": "tibetan",
+      "label": "Tibetan",
+      "lang": "bo",
+      "translator": "",
+      "date": "",
+      "source": "",
+      "url": "",
+      "terms": ""
+    },
+    {
+      "id": "english",
+      "label": "English",
+      "lang": "en",
+      "translator": "",
+      "date": "",
+      "source": "",
+      "url": "",
+      "terms": ""
+    }
+  ]
+}

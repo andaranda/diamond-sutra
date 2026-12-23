@@ -1,0 +1,32 @@
+{
+  "sections": 32,
+  "versions": [
+    {
+      "id": "demo-en",
+      "label": "Demo English",
+      "lang": "en",
+      "translator": "Invented sample",
+      "date": "2026",
+      "source": "Not scripture",
+      "terms": "Test data"
+    },
+    {
+      "id": "demo-es",
+      "label": "Demo Español",
+      "lang": "es",
+      "translator": "Invented sample",
+      "date": "2026",
+      "source": "Not scripture",
+      "terms": "Test data"
+    },
+    {
+      "id": "demo-long",
+      "label": "Demo expanded",
+      "lang": "en",
+      "translator": "Invented sample",
+      "date": "2026",
+      "source": "Not scripture",
+      "terms": "Test data"
+    }
+  ]
+}
