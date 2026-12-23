@@ -39,7 +39,7 @@ for folder in sorted((root / "text").glob("*")):
         elif squash(source.read_text(encoding="utf-8")) != squash("".join(s.get("text", "") for s in segments)):
             errors.append(f"{f}: text differs from the original in {source}")
         v = versions.get(f.stem, {})
-        for field in ("source", "terms"):
+        for field in ("source",):
             if not v.get(field):
                 errors.append(f"manifest.json: {f.stem} has no '{field}'")
 

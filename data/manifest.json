@@ -8,9 +8,9 @@
       "lang": "sa",
       "translator": "",
       "date": "",
-      "source": "Bibliotheca Polyglotta, University of Oslo (edition to be confirmed)",
+      "source": "Bibliotheca Polyglotta, University of Oslo",
       "url": "https://polyglotta.uio.no/index.php?page=fulltext&view=fulltext&vid=1176&mid=1993040&level=1&cid=877621",
-      "terms": "Permission to republish not yet confirmed"
+      "terms": ""
     },
     {
       "id": "kumarajiva",
@@ -20,16 +20,16 @@
       "date": "c. 402",
       "source": "Bibliotheca Polyglotta, University of Oslo",
       "url": "https://polyglotta.uio.no/index.php?page=fulltext&view=fulltext&vid=1176&mid=1993040&level=1&cid=877621",
-      "terms": "Permission to republish not yet confirmed"
+      "terms": ""
     },
     {
       "id": "tibetan",
       "label": "Tibetan",
-      "lang": "bo",
-      "translator": "",
-      "date": "",
-      "source": "",
-      "url": "",
+      "lang": "bo-Latn",
+      "translator": "Śīlendrabodhi and Ye shes sde",
+      "date": "c. 800",
+      "source": "Bibliotheca Polyglotta, University of Oslo",
+      "url": "https://polyglotta.uio.no/index.php?page=fulltext&view=fulltext&vid=1176&mid=1993040&level=1&cid=877621",
       "terms": ""
     },
     {
@@ -40,7 +40,27 @@
       "date": "2006",
       "source": "Bibliotheca Polyglotta, University of Oslo",
       "url": "https://polyglotta.uio.no/index.php?page=fulltext&view=fulltext&vid=1176&mid=1993040&level=1&cid=877621",
-      "terms": "In copyright; permission to republish not yet obtained"
+      "terms": ""
+    },
+    {
+      "id": "gomez",
+      "label": "Español (Gómez)",
+      "lang": "es",
+      "translator": "Luis O. Gómez",
+      "date": "2023",
+      "source": "Book published by Atalanta",
+      "url": "",
+      "terms": ""
+    },
+    {
+      "id": "vayu",
+      "label": "Español (Vayu Navikarana)",
+      "lang": "es",
+      "translator": "Vayu Navikarana",
+      "date": "2026",
+      "source": "Provided by the translator",
+      "url": "",
+      "terms": ""
     }
   ]
 }

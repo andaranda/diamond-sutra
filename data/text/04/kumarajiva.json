@@ -33,7 +33,7 @@
     {"text": "若", "units": ["4.27"], "status": "draft", "unsure": true},
     {"text": "菩薩", "units": ["4.29"], "status": "draft"},
     {"text": "不住", "units": ["4.30"], "status": "draft"},
-    {"text": "相", "units": [], "unsure": true, "note": "Sanskrit here has no word for 相"},
+    {"text": "相", "units": ["4.37"], "status": "draft", "note": "Sanskrit here has no word for 相"},
     {"text": "布施", "units": ["4.31"], "status": "draft"},
     {"text": "其", "units": ["4.32"], "status": "draft"},
     {"text": "福德", "units": ["4.34"], "status": "draft"},

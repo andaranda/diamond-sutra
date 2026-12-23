@@ -64,7 +64,7 @@ function render() {
   const any = Object.keys(docs).length;
   $('notice').hidden = !!any;
   $('notice').textContent = any ? '' : `No texts have been added for section ${section} yet.`;
-  if (!any) { $('sources').replaceChildren(); return; }
+  if (!any) return;
   for (const v of shown) {
     const doc = docs[v.id];
     const head = el('h2', {}, el('span', { textContent: v.label }), el('span', { className: 'badge' }));
@@ -88,10 +88,6 @@ function render() {
     });
     main.append(el('article', { id: 'v-' + v.id }, head, body));
   }
-  $('sources').replaceChildren(...shown.map(v => el('p', {},
-    el('strong', { textContent: v.label + ': ' }),
-    [v.translator, v.date, v.source, v.terms].filter(Boolean).join(' · ') + ' ',
-    v.url ? el('a', { href: v.url, textContent: 'source', rel: 'noopener' }) : '')));
   paint();
 }
 

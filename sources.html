@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources — Diamond Sutra Parallel Reader</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><h1><a href="./">Diamond Sutra <span>parallel reader</span></a></h1></header>
+<div class="source">
+  <h2>Sources and translators</h2>
+  <p>Each text belongs to its translators and publishers. A version will be removed if its rights holder asks.</p>
+  <div id="list"></div>
+</div>
+<script>
+// Built from data/manifest.json, so there is only one record to keep up to date.
+fetch('data/manifest.json', { cache: 'no-cache' }).then(r => r.json()).then(m => {
+  for (const v of m.versions) {
+    const p = document.createElement('p'), name = document.createElement('strong');
+    name.textContent = v.label;
+    p.append(name, document.createElement('br'), [v.translator, v.date, v.source, v.terms].filter(Boolean).join(' · '));
+    if (v.url) p.append(' · ', Object.assign(document.createElement('a'), { href: v.url, textContent: 'link', rel: 'noopener' }));
+    document.getElementById('list').append(p);
+  }
+});
+</script>
+</body>
+</html>

@@ -60,10 +60,19 @@ they must match the file in `data/source/`.
 To add a new unit, edit `data/units/04.json` first.
 The downloaded name must match the old one exactly (no ` (1)` added).
 
-## Sources and terms
+## Sources and permissions
 
-The repository and site are public. Record the source and usage terms of every
-text before adding it. Modern translations are often under copyright.
+- `sources.html` is the public list of versions, built from `data/manifest.json`.
+- `PERMISSIONS.md` records where each permission request stands. It is not linked
+  from the site, but the repository is public, so anyone can read it.
+
+## Removing a version
+
+1. Delete its entry in `data/manifest.json`.
+2. Delete `data/text/*/ID.json` and `data/source/*/ID.txt` in every section.
+3. Delete its row in `PERMISSIONS.md`.
+
+The repository's history still holds deleted files until the history is rewritten.
 
 ## Viewing on your own computer
 
