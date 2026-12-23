@@ -23,7 +23,7 @@ article h2{font-size:.9rem;margin:0 0 .5rem;color:var(--muted);display:flex;flex
 .text:lang(mn-Mong){writing-mode:vertical-lr;height:60vh;overflow:auto}
 .seg[data-units]{cursor:pointer;border-radius:3px;border-bottom:2px solid transparent}
 .seg.draft[data-units]{border-bottom:2px dotted var(--muted)}
-.seg.unsure::after{content:"?";font-size:.65em;vertical-align:super;color:var(--muted)}
+body.editing .seg.unsure::after{content:"?";font-size:.65em;vertical-align:super;color:var(--muted)}
 .seg.extra{border:1px dashed var(--muted);border-radius:4px;padding:0 .15em}
 .seg.hit{background:var(--hit)!important}
 body.editing .seg{cursor:pointer;outline:1px solid var(--line)}
