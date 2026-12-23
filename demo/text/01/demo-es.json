@@ -1,9 +1,0 @@
-{
-  "absent": ["1.02"],
-  "segments": [
-    {"text": "El jardinero", "units": ["1.01"], "status": "draft"},
-    {"text": " "},
-    {"text": "riega el árbol", "units": ["1.03"], "status": "draft"},
-    {"text": "."}
-  ]
-}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the data files. Usage: python3 tools/check.py [data|demo]"""
+"""Check the data files. Usage: python3 tools/check.py [folder]"""
 import json, pathlib, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent / (sys.argv[1] if len(sys.argv) > 1 else "data")

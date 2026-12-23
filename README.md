@@ -8,15 +8,16 @@ A static website for comparing versions and translations of the Diamond Sutra.
 |---|---|
 | `index.html`, `assets/` | the site itself |
 | `data/manifest.json` | list of versions: translator, date, source, usage terms |
-| `data/source/01/*.txt` | each text exactly as received, section 1 |
-| `data/units/01.json` | the meaning units of section 1 |
-| `data/text/01/*.json` | each text cut into phrases and linked to units |
-| `demo/` | invented sample sentences for testing (add `?demo` to the address) |
+| `data/source/04/*.txt` | each text exactly as received, section 4 |
+| `data/units/04.json` | the meaning units of section 4 |
+| `data/text/04/*.json` | each text cut into phrases and linked to units |
 | `tools/check.py` | checks the data files; GitHub runs it on every upload |
+
+The `04` in these paths is the section number.
 
 ## The data
 
-A unit is a numbered piece of meaning, such as `1.03` (section 1, third unit).
+A unit is a numbered piece of meaning, such as `1.03` (section 4, third unit).
 No version is the master: a unit may come from any of them.
 
 ```json
@@ -44,8 +45,8 @@ they must match the file in `data/source/`.
 
 ## Adding a version
 
-1. Put the original text in `data/source/01/myversion.txt`.
-2. Add `data/text/01/myversion.json`.
+1. Put the original text in `data/source/04/myversion.txt`.
+2. Add `data/text/04/myversion.json`.
 3. Add an entry with `"id": "myversion"` to `data/manifest.json`
    (`"dir": "rtl"` for right-to-left; language `mn-Mong` displays vertically).
 
@@ -54,9 +55,9 @@ they must match the file in `data/source/`.
 1. Open the site and press **Edit links**.
 2. Tap a phrase. Turn unit numbers on or off, split or join, mark **Checked**.
 3. Press **Download corrected file**. Edits stay in that browser until you upload.
-4. On GitHub, open `data/text/01`, choose **Add file → Upload files**, drop in the file, and **Commit changes**.
+4. On GitHub, open `data/text/04`, choose **Add file → Upload files**, drop in the file, and **Commit changes**.
 
-To add a new unit, edit `data/units/01.json` first.
+To add a new unit, edit `data/units/04.json` first.
 The downloaded name must match the old one exactly (no ` (1)` added).
 
 ## Sources and terms

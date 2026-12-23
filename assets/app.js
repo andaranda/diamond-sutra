@@ -1,6 +1,6 @@
 'use strict';
 // Reader and link editor. All content comes from data files; see docs in README.md.
-const ROOT = new URLSearchParams(location.search).has('demo') ? 'demo' : 'data';
+const ROOT = 'data';
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
   const n = Object.assign(document.createElement(tag), props);
@@ -63,8 +63,7 @@ function render() {
   const shown = visible();
   const any = Object.keys(docs).length;
   $('notice').hidden = !!any;
-  $('notice').textContent = any ? '' : `No texts have been added for section ${section} yet.` +
-    (ROOT === 'data' ? ' Add ?demo to the web address to try the reader with made-up sample text.' : '');
+  $('notice').textContent = any ? '' : `No texts have been added for section ${section} yet.`;
   if (!any) { $('sources').replaceChildren(); return; }
   for (const v of shown) {
     const doc = docs[v.id];
@@ -278,5 +277,5 @@ function fail(e) {
     $('section').append(el('option', { value: n, textContent: `Section ${n}` }));
   versionsPanel();
   const n = parseInt(location.hash.slice(1), 10);
-  await openSection(n >= 1 && n <= manifest.sections ? n : 1);
+  await openSection(n >= 1 && n <= manifest.sections ? n : manifest.start || 1);
 })().catch(fail);

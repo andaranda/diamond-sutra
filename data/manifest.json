@@ -1,5 +1,6 @@
 {
   "sections": 32,
+  "start": 4,
   "versions": [
     {
       "id": "sanskrit",
@@ -7,19 +8,19 @@
       "lang": "sa",
       "translator": "",
       "date": "",
-      "source": "",
-      "url": "",
-      "terms": ""
+      "source": "Bibliotheca Polyglotta, University of Oslo (edition to be confirmed)",
+      "url": "https://polyglotta.uio.no/index.php?page=fulltext&view=fulltext&vid=1176&mid=1993040&level=1&cid=877621",
+      "terms": "Permission to republish not yet confirmed"
     },
     {
       "id": "kumarajiva",
       "label": "Kumārajīva (Chinese)",
       "lang": "zh-Hant",
-      "translator": "",
-      "date": "",
-      "source": "",
-      "url": "",
-      "terms": ""
+      "translator": "Kumārajīva, T. 235",
+      "date": "c. 402",
+      "source": "Bibliotheca Polyglotta, University of Oslo",
+      "url": "https://polyglotta.uio.no/index.php?page=fulltext&view=fulltext&vid=1176&mid=1993040&level=1&cid=877621",
+      "terms": "Permission to republish not yet confirmed"
     },
     {
       "id": "tibetan",
@@ -32,14 +33,14 @@
       "terms": ""
     },
     {
-      "id": "english",
-      "label": "English",
+      "id": "harrison",
+      "label": "English (Harrison)",
       "lang": "en",
-      "translator": "",
-      "date": "",
-      "source": "",
-      "url": "",
-      "terms": ""
+      "translator": "Paul Harrison",
+      "date": "2006",
+      "source": "Bibliotheca Polyglotta, University of Oslo",
+      "url": "https://polyglotta.uio.no/index.php?page=fulltext&view=fulltext&vid=1176&mid=1993040&level=1&cid=877621",
+      "terms": "In copyright; permission to republish not yet obtained"
     }
   ]
 }
